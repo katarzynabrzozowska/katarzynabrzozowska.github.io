@@ -887,3 +887,142 @@ footer a {
 #ebook .ebook-subtitle {
     color: var(--pale);
 }
+
+/* ==========================================
+   TRANSFORMACJE – BORDOWA SEKCJA
+   ========================================== */
+
+#transformacje.wine {
+    background: var(--wine);
+    color: var(--cream);
+}
+
+#transformacje h2,
+#transformacje h3 {
+    color: var(--cream);
+}
+
+#transformacje p {
+    color: var(--cream);
+}
+
+#transformacje .eyebrow {
+    color: var(--pink);
+}
+
+#transformacje .transforms strong {
+    color: var(--pale);
+}
+
+#transformacje .transforms article {
+    border-top: 1px solid rgba(243, 200, 221, 0.25);
+}
+
+/* ==========================================
+   NEWSLETTER – PHOTO & CONTENT
+   ========================================== */
+
+#newsletter {
+    background: var(--dark);
+    padding: 65px 0;
+    color: var(--cream);
+}
+
+#newsletter .newsletter-inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1200px;
+    text-align: left;
+}
+
+/* Zdjęcie */
+
+#newsletter .newsletter-photo {
+    width: 100%;
+    min-width: 0;
+}
+
+#newsletter .newsletter-photo img {
+    display: block;
+    width: 100%;
+    height: 480px;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+/* Treść */
+
+#newsletter .newsletter-content {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+#newsletter .newsletter-content .eyebrow {
+    color: var(--pink);
+    margin-bottom: 15px;
+}
+
+#newsletter .newsletter-content h2 {
+    color: var(--cream);
+    font-size: clamp(32px, 3.5vw, 52px);
+    line-height: 1.12;
+    margin: 0 0 22px;
+}
+
+#newsletter .newsletter-content p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: none;
+    margin: 0 0 25px;
+}
+
+#newsletter .newsletter-content .btn {
+    display: inline-block;
+    margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    #newsletter .newsletter-inner {
+        gap: 35px;
+    }
+
+    #newsletter .newsletter-photo img {
+        height: 400px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    #newsletter {
+        padding: 40px 0;
+    }
+
+    #newsletter .newsletter-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    #newsletter .newsletter-photo img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    #newsletter .newsletter-content {
+        text-align: center;
+    }
+
+    #newsletter .newsletter-content h2 {
+        font-size: 34px;
+    }
+}
