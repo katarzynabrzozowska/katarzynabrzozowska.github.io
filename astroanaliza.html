@@ -42,61 +42,62 @@
                 <img src="assets/astro-hero.jpg" alt="Kosmogram, książki i świeca na biurku" fetchpriority="high">
             </div>
         </section>
-        <!-- 02. Produkty -->
-        <section class="light" id="analizy">
-            <div class="wrap">
-                <div class="intro">
-                    <p class="eyebrow">Dostępne analizy</p>
-                    <h2>Wybierz swoją astroanalizę</h2>
-                </div>
-                <div class="astro-cards">
-                    <article class="astro-card">
-                        <img src="assets/astro-predykcyjna.jpg" alt="" loading="lazy">
-                        <span class="astro-icon" aria-hidden="true">✧</span>
-                        <h3>Analiza predykcyjna</h3>
-                        <p class="variant">6 lub 12 miesięcy</p>
-                        <!-- Zastąp adres właściwym linkiem zakupowym. -->
-                        <a class="btn" href="contact.html" aria-label="Zapytaj o produkt: Analiza predykcyjna">Zapytaj o analizę →</a>
-                    </article>
-                    <article class="astro-card">
-                        <img src="assets/astro-kariera.jpg" alt="" loading="lazy">
-                        <span class="astro-icon" aria-hidden="true">◇</span>
-                        <h3>Analiza kariery</h3>
-                        <p class="variant">&nbsp;</p>
-                        <a class="btn" href="https://tidycal.com/katarzynabrzozowskapoland/astro-analiza-kariery" aria-label="Zapytaj o produkt: Analiza kariery">Zapytaj o analizę →</a>
-                    </article>
-                    <article class="astro-card">
-                        <img src="assets/astro-biznes.jpg" alt="" loading="lazy">
-                        <span class="astro-icon" aria-hidden="true">↗</span>
-                        <h3>Analiza biznesowa</h3>
-                        <p class="variant">&nbsp;</p>
-                        <a class="btn" href="https://tidycal.com/katarzynabrzozowskapoland/astro-analiza-biznesowa" aria-label="Zapytaj o produkt: Analiza biznesowa">Zapytaj o analizę →</a>
-                    </article>
-                    <article class="astro-card">
-                        <img src="assets/astro-ogolna.jpg" alt="" loading="lazy">
-                        <span class="astro-icon" aria-hidden="true">✦</span>
-                        <h3>Analiza ogólna</h3>
-                        <p class="variant">&nbsp;</p>
-                        <a class="btn" href="https://tidycal.com/katarzynabrzozowskapoland/astro-analiza-ogolna" aria-label="Zapytaj o produkt: Analiza ogólna">Zamów analizę →</a>
-                    </article>
-                </div>
+        <!-- 02. Astroanaliza - portal -->
+        <section class="astro-portal" id="analizy">
+        
+            <div class="portal-zodiac" aria-hidden="true">
+                <div class="zodiac-ring"></div>
+                <div class="zodiac-ring-inner"></div>
+                <span class="zodiac-symbols">
+                    ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓
+                </span>
             </div>
-        </section>
-        <!-- 03. Proces -->
-        <section class="light process">
-            <div class="wrap">
-                <div class="intro">
-                    <p class="eyebrow">Jak to działa?</p>
-                    <h2>Prosty proces, wygodna forma.</h2>
-                </div>
-                <ol class="astro-steps">
-                    <li><span>01</span><h3>Wybierz typ analizy</h3></li>
-                    <li><span>02</span><h3>Podaj dane urodzeniowe</h3></li>
-                    <li><span>03</span><h3>Dokonaj płatności</h3></li>
-                    <li><span>04</span><h3>Odbierz analizę na maila</h3></li>
-                </ol>
-                <p class="process-note">Bez konsultacji i umawiania spotkań. Gotowy raport PDF otrzymasz na swój adres e-mail w przeciągu maksymalnie 14 dni roboczych, ale zwykle w kilka dni.</p>
+        
+            <div class="portal-stars" aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
             </div>
+        
+            <div class="wrap portal-content">
+        
+                <p class="eyebrow">Twoja osobista mapa</p>
+        
+                <h2>
+                    Odkryj, co zapisane jest<br>
+                    <em>w Twoich gwiazdach.</em>
+                </h2>
+        
+                <p>
+                    Wybierz obszar swojego życia,
+                    który chcesz lepiej zrozumieć.
+                </p>
+        
+                <div class="portal-button-wrap">
+        
+                    <a class="btn portal-button"
+                       id="astro-shop-button"
+                       href="TUTAJ_WSTAW_LINK_DO_SKLEPU">
+        
+                        ✦ Wybierz swoją astroanalizę ✦
+        
+                    </a>
+        
+                    <div class="button-sparkles"
+                         aria-hidden="true"></div>
+        
+                </div>
+        
+                <p class="portal-note">
+                    Indywidualny raport PDF przygotowany
+                    specjalnie dla Ciebie.
+                </p>
+        
+            </div>
+        
         </section>
         <!-- 04. Raport -->
         <section class="report">
@@ -146,6 +147,69 @@
             const open = nav.classList.toggle('open');
             menu.setAttribute('aria-expanded', String(open));
         });
+    </script>
+    <script>
+    const astroButton =
+        document.getElementById('astro-shop-button');
+    
+    const sparkles =
+        document.querySelector('.button-sparkles');
+    
+    let redirecting = false;
+    
+    astroButton.addEventListener('click', function(e) {
+    
+        if (
+            e.ctrlKey || e.metaKey || e.shiftKey ||
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches
+        ) {
+            return;
+        }
+    
+        e.preventDefault();
+    
+        if (redirecting) return;
+        redirecting = true;
+    
+        const destination = this.href;
+    
+        for (let i = 0; i < 24; i++) {
+    
+            const star = document.createElement('span');
+    
+            star.textContent = i % 2 === 0 ? '✦' : '✧';
+    
+            const angle = (i / 24) * Math.PI * 2;
+            const distance = 80 + Math.random() * 110;
+    
+            star.style.setProperty(
+                '--x',
+                Math.cos(angle) * distance + 'px'
+            );
+    
+            star.style.setProperty(
+                '--y',
+                Math.sin(angle) * distance + 'px'
+            );
+    
+            star.style.fontSize =
+                (10 + Math.random() * 18) + 'px';
+    
+            sparkles.appendChild(star);
+        }
+    
+        setTimeout(() => {
+            window.location.href = destination;
+        }, 650);
+    
+    });
+    
+    window.addEventListener('pageshow', () => {
+        redirecting = false;
+        sparkles.replaceChildren();
+    });
     </script>
 </body>
 </html>
