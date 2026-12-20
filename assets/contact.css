@@ -381,3 +381,106 @@
     }
 
 }
+/* =========================================
+   CONTACT — NAPRAWA UKŁADU STRONY
+   ========================================= */
+
+body.contact-page {
+    display: block;
+    grid-template-columns: none;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: #110320;
+    color: #fff8f0;
+}
+
+.contact-page > header,
+.contact-page > main,
+.contact-page > footer {
+    width: 100%;
+    min-width: 0;
+}
+
+.contact-main .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* Nagłówek strony */
+
+.contact-heading {
+    padding: 55px 0 40px;
+    text-align: center;
+}
+
+.contact-section {
+    padding: 10px 0 65px;
+}
+
+/* Formularz i prawa kolumna */
+
+.contact-main .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 55px;
+    align-items: start;
+}
+
+.contact-form-panel,
+.contact-sidebar {
+    min-width: 0;
+}
+
+.contact-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.contact-form label {
+    margin: 0;
+    color: #f3c8dd;
+}
+
+.contact-booking {
+    background: #4f0c28;
+    padding: 32px;
+}
+
+/* Wersja mobilna */
+
+@media (max-width: 800px) {
+
+    .contact-main .wrap {
+        padding: 0 22px;
+    }
+
+    .contact-main .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .contact-heading {
+        padding: 40px 0 30px;
+    }
+
+    .contact-heading h1 {
+        font-size: clamp(36px, 9vw, 48px);
+    }
+
+    .contact-section {
+        padding: 10px 0 40px;
+    }
+
+    .contact-booking {
+        padding: 25px;
+    }
+}
