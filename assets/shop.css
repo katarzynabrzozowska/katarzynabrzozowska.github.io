@@ -1,0 +1,278 @@
+/* ==========================================
+   PONADPRZECIĘTNA – SHOP
+   ========================================== */
+
+.shop-page {
+    --shop-dark: #110320;
+    --shop-panel: #261333;
+    --shop-pink: #e1a0cf;
+    --shop-pale: #f3c8dd;
+    --shop-cream: #fff8f0;
+    --shop-wine: #4f0c28;
+
+    background: var(--shop-dark);
+    color: var(--shop-cream);
+    min-height: 75vh;
+}
+
+/* NAGŁÓWEK */
+
+.shop-heading {
+    text-align: center;
+    padding: 55px 20px 20px;
+}
+
+.shop-heading .eyebrow {
+    color: var(--shop-pink);
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.shop-heading h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 400;
+    color: var(--shop-cream);
+    line-height: 1.1;
+    margin: 12px 0 18px;
+}
+
+.shop-heading p:not(.eyebrow) {
+    color: #eaddea;
+    font-size: 16px;
+}
+
+/* KATALOG */
+
+.shop-section {
+    padding: 15px 0 80px;
+}
+
+.shop-section .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* FILTROWANIE */
+
+.shop-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 40px;
+}
+
+.shop-filter {
+    background: transparent;
+    border: 1px solid #e1a0cf45;
+    color: var(--shop-pale);
+    padding: 11px 20px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.shop-filter:hover,
+.shop-filter.active {
+    background: var(--shop-pink);
+    border-color: var(--shop-pink);
+    color: var(--shop-dark);
+}
+
+/* SIATKA PRODUKTÓW */
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* KARTA PRODUKTU */
+
+.shop-product {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--shop-panel);
+    border: 1px solid #e1a0cf30;
+    border-radius: 6px;
+    padding: 10px;
+    overflow: hidden;
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.shop-product:hover {
+    transform: translateY(-5px);
+    border-color: var(--shop-pink);
+    box-shadow: 0 10px 30px #00000030;
+}
+
+.shop-product[hidden] {
+    display: none;
+}
+
+/* MINIATURA */
+
+.shop-image {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--shop-dark);
+    border-radius: 3px;
+}
+
+.shop-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .5s ease;
+}
+
+.shop-product:hover .shop-image img {
+    transform: scale(1.025);
+}
+
+/* OZNACZENIE PRODUKTU */
+
+.shop-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--shop-wine);
+    color: var(--shop-cream);
+    font-size: 10px;
+    letter-spacing: .05em;
+    padding: 7px 10px;
+    text-transform: uppercase;
+}
+
+/* NAZWA I CENA */
+
+.shop-product-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: center;
+    padding: 18px 5px 5px;
+}
+
+.shop-product h3 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    color: var(--shop-cream);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.shop-price {
+    font-family: "Inter", sans-serif;
+    color: var(--shop-pale);
+    font-size: 17px;
+    font-weight: 600;
+    margin: auto 0 18px;
+    padding-top: 10px;
+}
+
+/* PRZYCISK */
+
+.shop-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--shop-pink);
+    color: var(--shop-dark);
+    border: 1px solid var(--shop-pink);
+    border-radius: 3px;
+    padding: 14px 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    text-align: center;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.shop-btn:hover {
+    background: var(--shop-pale);
+    color: var(--shop-dark);
+}
+
+.shop-btn:focus-visible,
+.shop-filter:focus-visible {
+    outline: 2px solid var(--shop-cream);
+    outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .shop-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .shop-heading {
+        padding-top: 35px;
+    }
+
+    .shop-section .wrap {
+        padding: 0 15px;
+    }
+
+    .shop-product {
+        padding: 7px;
+    }
+
+    .shop-product h3 {
+        font-size: 20px;
+    }
+
+    .shop-filters {
+        gap: 7px;
+        margin-bottom: 25px;
+    }
+
+    .shop-filter {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .shop-tag {
+        font-size: 8px;
+        padding: 5px 7px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shop-page * {
+        transition: none !important;
+    }
+
+}
