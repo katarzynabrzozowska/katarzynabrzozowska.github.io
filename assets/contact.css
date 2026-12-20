@@ -1,0 +1,383 @@
+
+/* ==========================================
+   PONADPRZECIĘTNA – CONTACT
+   ========================================== */
+
+.contact-page {
+    --contact-dark: #110320;
+    --contact-panel: #261333;
+    --contact-wine: #4f0c28;
+    --contact-pink: #e1a0cf;
+    --contact-pale: #f3c8dd;
+    --contact-cream: #fff8f0;
+    --contact-muted: #eaddea;
+
+    background: var(--contact-dark);
+    color: var(--contact-cream);
+}
+
+.contact-main {
+    background: var(--contact-dark);
+    min-height: 75vh;
+}
+
+.contact-main *,
+.contact-main *::before,
+.contact-main *::after {
+    box-sizing: border-box;
+}
+
+.contact-main [hidden] {
+    display: none !important;
+}
+
+.contact-main .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* NAGŁÓWEK */
+
+.contact-heading {
+    text-align: center;
+    padding: 45px 0 20px;
+}
+
+.contact-main .eyebrow {
+    color: var(--contact-pink);
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+}
+
+.contact-heading h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--contact-cream);
+    margin: 0 0 16px;
+}
+
+.contact-heading p:not(.eyebrow) {
+    font-size: 15px;
+    color: var(--contact-muted);
+    margin: 0;
+}
+
+/* UKŁAD DWUKOLUMNOWY */
+
+.contact-section {
+    padding: 25px 0 65px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 65px;
+    align-items: start;
+}
+
+.contact-main h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 400;
+    color: var(--contact-cream);
+    line-height: 1.2;
+    margin: 0 0 24px;
+}
+
+/* FORMULARZ */
+
+.contact-form-panel {
+    min-width: 0;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form label {
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--contact-pale);
+}
+
+.contact-form input:not([type="hidden"]),
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    background: var(--contact-panel);
+    border: 1px solid #79516e;
+    border-radius: 3px;
+    color: var(--contact-cream);
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #bcaabd;
+    opacity: 1;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--contact-pink);
+    box-shadow: 0 0 0 3px #e1a0cf15;
+}
+
+.contact-form select {
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.contact-form select option {
+    background: var(--contact-panel);
+    color: var(--contact-cream);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* PRZYCISKI */
+
+.contact-submit,
+.contact-booking-btn {
+    display: block;
+    width: 100%;
+    padding: 17px 20px;
+    background: var(--contact-pink);
+    color: var(--contact-dark);
+    border: 1px solid var(--contact-pink);
+    border-radius: 3px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .25s ease,
+                box-shadow .25s ease,
+                transform .25s ease;
+}
+
+.contact-submit:hover,
+.contact-booking-btn:hover {
+    background: var(--contact-pale);
+    color: var(--contact-dark);
+    box-shadow: 0 0 22px #e1a0cf35;
+    transform: translateY(-2px);
+}
+
+.contact-submit:focus-visible,
+.contact-booking-btn:focus-visible,
+.contact-socials a:focus-visible {
+    outline: 2px solid var(--contact-cream);
+    outline-offset: 4px;
+}
+
+/* INFORMACJE POD FORMULARZEM */
+
+.contact-main .contact-privacy,
+.contact-main .contact-required {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--contact-muted);
+    margin: 0;
+}
+
+.contact-main .contact-required {
+    text-align: center;
+}
+
+/* PRAWA KOLUMNA */
+
+.contact-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* KALENDARZ */
+
+.contact-booking {
+    background: var(--contact-wine);
+    border: 1px solid #e1a0cf30;
+    border-radius: 4px;
+    padding: 32px;
+}
+
+.contact-calendar-icon {
+    color: var(--contact-pink);
+    margin-bottom: 20px;
+}
+
+.contact-booking h2 {
+    margin-bottom: 16px;
+}
+
+.contact-booking p:not(.eyebrow) {
+    color: var(--contact-cream);
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0 0 20px;
+}
+
+.booking-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--contact-pale);
+    margin-bottom: 24px;
+}
+
+/* SOCIAL MEDIA */
+
+.contact-socials {
+    padding: 0 5px;
+}
+
+.contact-socials h2 {
+    margin-bottom: 20px;
+}
+
+.contact-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #79516e65;
+    color: var(--contact-cream);
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color .25s ease,
+                padding .25s ease;
+}
+
+.contact-socials a span:last-child {
+    color: var(--contact-pink);
+    font-size: 19px;
+}
+
+.contact-socials a:hover {
+    color: var(--contact-pink);
+    padding-left: 8px;
+}
+
+/* POTWIERDZENIE WYSŁANIA */
+
+.contact-success {
+    background: var(--contact-panel);
+    border: 1px solid var(--contact-pink);
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.success-star {
+    display: block;
+    font-size: 40px;
+    color: var(--contact-pink);
+    margin-bottom: 20px;
+}
+
+.contact-success p {
+    color: var(--contact-muted);
+    line-height: 1.7;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .contact-grid {
+        gap: 35px;
+    }
+
+    .contact-booking {
+        padding: 25px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .contact-heading {
+        padding: 35px 0 15px;
+    }
+
+    .contact-section {
+        padding: 20px 0 40px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-main .wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .contact-main h2 {
+        font-size: 30px;
+    }
+
+    .contact-booking {
+        padding: 25px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        font-size: 16px;
+    }
+
+    .contact-sidebar {
+        gap: 30px;
+    }
+
+}
+
+/* DOSTĘPNOŚĆ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-main * {
+        transition: none !important;
+    }
+
+}
